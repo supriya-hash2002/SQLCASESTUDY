@@ -1,0 +1,375 @@
+SQL> CREATE TABLE EMPLOYEES4(
+  2  ID NUMBER,PRIMARY KEY,
+  3  EMPNAME VARCHAR2(20) NOT NULL,
+  4  MGR_ID NUMBER REFERENCES EMPLOYEE(ID));
+ID NUMBER,PRIMARY KEY,
+                     *
+ERROR at line 2:
+ORA-00906: missing left parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE EMPLOYEES4(
+  2  ID NUMBER PRIMARY KEY,
+  3  EMPNAME VARCHAR2(20) NOT NULL,
+  4* MGR_ID NUMBER REFERENCES EMPLOYEE(ID))
+SQL> /
+CREATE TABLE EMPLOYEES4(
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE EMPLOYEES64(
+  2  ID NUMBER PRIMARY KEY,
+  3  EMPNAME VARCHAR2(20) NOT NULL,
+  4* MGR_ID NUMBER REFERENCES EMPLOYEE(ID))
+SQL> /
+
+Table created.
+
+SQL> DESC EMPLOYEES64;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ID                                                                                                                NOT NULL NUMBER
+ EMPNAME                                                                                                           NOT NULL VARCHAR2(20)
+ MGR_ID                                                                                                                     NUMBER
+
+SQL> INSERT INTO EMPLOYEES64 VALUES('&ID','&EMPNAME','&MGR_ID');
+Enter value for id: 10
+Enter value for empname: SUPRIYA
+Enter value for mgr_id: 101
+old   1: INSERT INTO EMPLOYEES64 VALUES('&ID','&EMPNAME','&MGR_ID')
+new   1: INSERT INTO EMPLOYEES64 VALUES('10','SUPRIYA','101')
+INSERT INTO EMPLOYEES64 VALUES('10','SUPRIYA','101')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (HR.SYS_C007258) violated - parent key not found 
+
+
+SQL> DROP TABLE EMPLOYEES64;
+
+Table dropped.
+
+SQL> CREATE TABLE EMPLOYEE65(ID NUMBER PRIMARY KEY,
+  2  NAME VARCHAR (20));
+
+Table created.
+
+SQL> DESC EMPLOYEES65;
+ERROR:
+ORA-04043: object EMPLOYEES65 does not exist 
+
+
+SQL> DESC EMPLOYEE65;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ID                                                                                                                NOT NULL NUMBER
+ NAME                                                                                                                       VARCHAR2(20)
+
+SQL> INSERT INTO EMPLOYEE65 VALUES(&ID,'&NAME');
+Enter value for id: 101
+Enter value for name: MANAGER1
+old   1: INSERT INTO EMPLOYEE65 VALUES(&ID,'&NAME')
+new   1: INSERT INTO EMPLOYEE65 VALUES(101,'MANAGER1')
+
+1 row created.
+
+SQL> /
+Enter value for id: 102
+Enter value for name: MANAGER2
+old   1: INSERT INTO EMPLOYEE65 VALUES(&ID,'&NAME')
+new   1: INSERT INTO EMPLOYEE65 VALUES(102,'MANAGER2')
+
+1 row created.
+
+SQL> /
+Enter value for id: 103
+Enter value for name: SUPER
+old   1: INSERT INTO EMPLOYEE65 VALUES(&ID,'&NAME')
+new   1: INSERT INTO EMPLOYEE65 VALUES(103,'SUPER')
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEE65;
+
+        ID NAME                                                                                                                                                                                         
+---------- --------------------                                                                                                                                                                         
+       101 MANAGER1                                                                                                                                                                                     
+       102 MANAGER2                                                                                                                                                                                     
+       103 SUPER                                                                                                                                                                                        
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE EMPLOYEES64(
+  2  ID NUMBER PRIMARY KEY,
+  3  EMPNAME VARCHAR2(20) NOT NULL,
+  4* MGR_ID NUMBER REFERENCES EMPLOYEE(ID))
+SQL> /
+
+Table created.
+
+SQL> DESC EMPLOYEES64;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ID                                                                                                                NOT NULL NUMBER
+ EMPNAME                                                                                                           NOT NULL VARCHAR2(20)
+ MGR_ID                                                                                                                     NUMBER
+
+SQL> INSER INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID);
+SP2-0734: unknown command beginning "INSER INTO..." - rest of line ignored.
+SQL> INSER INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME','&MGR_ID');
+SP2-0734: unknown command beginning "INSER INTO..." - rest of line ignored.
+SQL> INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME','&MGR_ID');
+Enter value for id: 10
+Enter value for empname: SUPRIYA
+Enter value for mgr_id: 101
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME','&MGR_ID')
+new   1: INSERT INTO EMPLOYEES64 VALUES(10,'SUPRIYA','101')
+INSERT INTO EMPLOYEES64 VALUES(10,'SUPRIYA','101')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (HR.SYS_C007262) violated - parent key not found 
+
+
+SQL> INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID);
+Enter value for id: 10
+Enter value for empname: SUPRIYA
+Enter value for mgr_id: 101
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(10,'SUPRIYA',101)
+INSERT INTO EMPLOYEES64 VALUES(10,'SUPRIYA',101)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (HR.SYS_C007262) violated - parent key not found 
+
+
+SQL> 
+SQL> DROP TABLE EMPLOYEES64;
+
+Table dropped.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE EMPLOYEES64(
+  2  ID NUMBER PRIMARY KEY,
+  3  EMPNAME VARCHAR2(20) NOT NULL,
+  4* MGR_ID NUMBER REFERENCES EMPLOYEE(ID))
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE EMPLOYEES64(
+  2  ID NUMBER PRIMARY KEY,
+  3  EMPNAME VARCHAR2(20) NOT NULL,
+  4* MGR_ID NUMBER REFERENCES EMPLOYEE65(ID))
+SQL> /
+
+Table created.
+
+SQL> INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID);
+Enter value for id: 10
+Enter value for empname: SUPRIYA
+Enter value for mgr_id: 101
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(10,'SUPRIYA',101)
+
+1 row created.
+
+SQL> INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID);
+Enter value for id: 20
+Enter value for empname: SHUBHA
+Enter value for mgr_id: 102
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(20,'SHUBHA',102)
+
+1 row created.
+
+SQL> /
+Enter value for id: 30
+Enter value for empname: MAHESH
+Enter value for mgr_id: 103
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(30,'MAHESH',103)
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEES65;
+SELECT * FROM EMPLOYEES65
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT * FROM EMPLOYEE64;
+SELECT * FROM EMPLOYEE64
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+        ID EMPNAME                  MGR_ID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+        10 SUPRIYA                     101                                                                                                                                                              
+        20 SHUBHA                      102                                                                                                                                                              
+        30 MAHESH                      103                                                                                                                                                              
+
+SQL> SELECT * FROM EMPLOYEE65;
+
+        ID NAME                                                                                                                                                                                         
+---------- --------------------                                                                                                                                                                         
+       101 MANAGER1                                                                                                                                                                                     
+       102 MANAGER2                                                                                                                                                                                     
+       103 SUPER                                                                                                                                                                                        
+
+SQL> DELETE FROM EMPLOYEE65 WHERE ID=101;
+DELETE FROM EMPLOYEE65 WHERE ID=101
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (HR.SYS_C007265) violated - child record found 
+
+
+SQL> DELETE FROM EMPLOYEE65 WHERE ID=10;
+
+0 rows deleted.
+
+SQL> DELETE FROM EMPLOYEES64 WHERE ID=10;
+
+1 row deleted.
+
+SQL> DELETE FROM EMPLOYEES64 WHERE ID = 101;
+
+0 rows deleted.
+
+SQL> DELETE FROM EMPLOYEE65 WHERE ID = 101;
+
+1 row deleted.
+
+SQL> SELECT * FROM EMPLOYEE65;
+
+        ID NAME                                                                                                                                                                                         
+---------- --------------------                                                                                                                                                                         
+       102 MANAGER2                                                                                                                                                                                     
+       103 SUPER                                                                                                                                                                                        
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+        ID EMPNAME                  MGR_ID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+        20 SHUBHA                      102                                                                                                                                                              
+        30 MAHESH                      103                                                                                                                                                              
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> SELECT * FROM EMPLOYEE65;
+
+        ID NAME                                                                                                                                                                                         
+---------- --------------------                                                                                                                                                                         
+       101 MANAGER1                                                                                                                                                                                     
+       102 MANAGER2                                                                                                                                                                                     
+       103 SUPER                                                                                                                                                                                        
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+no rows selected
+
+SQL> SELECT * FROM EMPLOYEE65;
+
+        ID NAME                                                                                                                                                                                         
+---------- --------------------                                                                                                                                                                         
+       101 MANAGER1                                                                                                                                                                                     
+       102 MANAGER2                                                                                                                                                                                     
+       103 SUPER                                                                                                                                                                                        
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+no rows selected
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID);
+Enter value for id: 10
+Enter value for empname: SUPRIYA
+Enter value for mgr_id: 101
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(10,'SUPRIYA',101)
+
+1 row created.
+
+SQL> /
+Enter value for id: 20
+Enter value for empname: MAHI
+Enter value for mgr_id: 102
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(20,'MAHI',102)
+
+1 row created.
+
+SQL> /
+Enter value for id: 30
+Enter value for empname: SHUBHA
+Enter value for mgr_id: 103
+old   1: INSERT INTO EMPLOYEES64 VALUES(&ID,'&EMPNAME',&MGR_ID)
+new   1: INSERT INTO EMPLOYEES64 VALUES(30,'SHUBHA',103)
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+        ID EMPNAME                  MGR_ID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+        10 SUPRIYA                     101                                                                                                                                                              
+        20 MAHI                        102                                                                                                                                                              
+        30 SHUBHA                      103                                                                                                                                                              
+
+SQL> DELETE FROM EMPLOYEES64 WHERE ID=10;
+
+1 row deleted.
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+        ID EMPNAME                  MGR_ID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+        20 MAHI                        102                                                                                                                                                              
+        30 SHUBHA                      103                                                                                                                                                              
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> SELECT * FROM EMPLOYEES64;
+
+no rows selected
+
+SQL> DROP TABLE EMPLOYEE65;
+DROP TABLE EMPLOYEE65
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> DROP TABLE EMPLOYEES64;
+
+Table dropped.
+
+SQL> DROP TABLE EMPLOYEE65;
+
+Table dropped.
+
+SQL> spool C:\Users\Dell\OneDrive\Desktop\sql\10-08-casestudy.txt
